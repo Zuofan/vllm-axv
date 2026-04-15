@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=64", "setuptools-scm>=8", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vllm-axv"
+version = "0.1.0"
+description = "vLLM AXV Plugin: Pure PyTorch/Python implementation for MiniMax-M2.5 on new NPU hardware"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4.0",
+    "einops",
+    "safetensors",
+    "transformers>=4.45.0",
+]
+
+[project.optional-dependencies]
+vllm = ["vllm>=0.6.0"]
+dev = ["pytest", "ruff"]
+
+[project.entry-points."vllm.platform_plugins"]
+axv = "vllm_axv:register"
+
+[tool.setuptools.packages.find]
+include = ["vllm_axv*"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "UP", "B", "SIM", "I"]
+ignore = ["E731", "B905", "B007", "UP032"]
